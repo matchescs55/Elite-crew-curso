@@ -876,7 +876,7 @@ try{window.SYN_ADMIN=localStorage.getItem(KEY)==="1"}catch(e){window.SYN_ADMIN=f
 paint();
 const open=()=>{err.textContent="";pw.value="";mod.classList.add("on");setTimeout(()=>pw.focus(),50)};
 const close=()=>{mod.classList.remove("on");btn.focus()};
-function setAdmin(v){window.SYN_ADMIN=v;try{v?localStorage.setItem(KEY,"1"):localStorage.removeItem(KEY)}catch(e){}paint()}
+function setAdmin(v){window.SYN_ADMIN=v;try{v?localStorage.setItem(KEY,"1"):localStorage.removeItem(KEY)}catch(e){}paint();try{const sc=document.querySelector(".screen.on");if(sc&&sc.id==="map")map();else if(sc&&window.__stu!=null&&document.querySelector("#stage #bk"))study(window.__stu)}catch(e){}}
 btn.onclick=()=>{if(window.SYN_ADMIN){if(confirm("El acceso especial está activo. ¿Quieres desactivarlo?"))setAdmin(false)}else open()};
 function submit(){if(btoa(pw.value.trim())===H){setAdmin(true);close();if(typeof toast==="function")toast("Acceso especial activado: todas las actividades están abiertas")}else{err.textContent="Contraseña incorrecta";pw.select()}}
 document.getElementById("saok").onclick=submit;
@@ -1966,6 +1966,10 @@ ins("n5",[oP.o1,oP.o2,oP.o3,oP.o4],1);
 const N5={"5.1":"Evaluación formativa y retroalimentación","5.2":"Rúbricas dinámicas","5.3":"Proyecto final: tu clase del futuro"},M5="Módulo 5 · Evaluación y proyecto final";
 NEXT.forEach(n=>{if(N5[n[0]]){n[2]=N5[n[0]];n[3]=M5}});Object.keys(N5).forEach(k=>TOPT[k]=N5[k]);if(ROUTE[4])ROUTE[4][0]=M5;
 LV.forEach((x,i)=>{let j=zO5.indexOf(x.id);if(j<0){const sb=LV.slice(0,i).reverse().find(y=>zO5.includes(y.id));j=sb?zO5.indexOf(sb.id):0}WD[i]=zW5[j]||zW5[0]});
+</script>
+<script>
+/* recuerda el nivel en estudio para refrescarlo al activar el acceso especial */
+(function(){const _s=study;study=function(i){window.__stu=i;return _s.apply(this,arguments)}})();
 </script>
 </body>
 </html>
